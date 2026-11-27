@@ -210,7 +210,8 @@ function isLocalTestHost({protocol,hostname}){
   const [first,second]=hostname.split('.').map(Number);
   return first===127||first===10||(first===172&&second>=16&&second<=31)||(first===192&&second===168);
 }
-const mineCourseTest=new URLSearchParams(location.search).get('test')==='balloon-mines'&&isLocalTestHost(location);
+const localTestsEnabled=isLocalTestHost(location);
+const mineCourseTest=localTestsEnabled&&new URLSearchParams(location.search).get('test')==='balloon-mines';
 const mobile=matchMedia('(pointer: coarse)').matches;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let W=innerWidth,H=innerHeight;
@@ -2794,7 +2795,7 @@ addEventListener('keydown',e=>{
     if(!e.repeat)togglePause();
     return;
   }
-  if(key==='t'&&state==='play'&&!paused&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(localTestsEnabled&&key==='t'&&state==='play'&&!paused&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     e.preventDefault();
     if(!e.repeat){
       weaponTestEnabled=!weaponTestEnabled;
