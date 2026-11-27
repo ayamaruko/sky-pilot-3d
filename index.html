@@ -204,7 +204,13 @@ import { Sky } from 'three/addons/objects/Sky.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $=id=>document.getElementById(id);
-const mineCourseTest=new URLSearchParams(location.search).get('test')==='balloon-mines';
+function isLocalTestHost({protocol,hostname}){
+  if(protocol==='file:'||hostname==='localhost'||hostname==='[::1]'||hostname.endsWith('.local'))return true;
+  if(!/^\d+\.\d+\.\d+\.\d+$/.test(hostname))return false;
+  const [first,second]=hostname.split('.').map(Number);
+  return first===127||first===10||(first===172&&second>=16&&second<=31)||(first===192&&second===168);
+}
+const mineCourseTest=new URLSearchParams(location.search).get('test')==='balloon-mines'&&isLocalTestHost(location);
 const mobile=matchMedia('(pointer: coarse)').matches;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let W=innerWidth,H=innerHeight;
